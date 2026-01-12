@@ -14,12 +14,12 @@
 */
 
 // MARK: ╔══ [ Password Manager ] ═══╗
-// MARK: ║         main.swift           ║
-// MARK: ╚══════════════════════════════╝
+// MARK: ║         main.swift        ║
+// MARK: ╚═══════════════════════════╝
 
 // MARK: ╔═══[ TASK #201 – Menü im Tresor aufsetzen ]════════════════╗
-// MARK: ║ Starten des interaktiven Menüs für den Passwort-Tresor.          ║
-// MARK: ╚════════════════════════════════════════════════════════════════╝
+// MARK: ║ Starten des interaktiven Menüs für den Passwort-Tresor.   ║
+// MARK: ╚═══════════════════════════════════════════════════════════╝
 
 import Foundation
 

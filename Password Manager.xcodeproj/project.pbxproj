@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CCA86AE8E0664193936B1E79 /* Tresor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED58363ECAB407AA82BB72E /* Tresor.swift */; };
 		27E92313455A4EB6B728BB67 /* Eintrag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD2E108FD38490196B556A0 /* Eintrag.swift */; };
+		CCA86AE8E0664193936B1E79 /* Tresor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED58363ECAB407AA82BB72E /* Tresor.swift */; };
 		CE75F1DC2C8B129A001AD0A3 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F1DB2C8B129A001AD0A3 /* main.swift */; };
 /* End PBXBuildFile section */
 
@@ -25,9 +25,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		34C87A95190943D0990DD49F /* note.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = note.txt; sourceTree = "<group>"; };
-		8ED58363ECAB407AA82BB72E /* Tresor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tresor.swift; sourceTree = "<group>"; };
 		2AD2E108FD38490196B556A0 /* Eintrag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Eintrag.swift; sourceTree = "<group>"; };
+		34C87A95190943D0990DD49F /* Prject Progress Notes.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Prject Progress Notes.txt"; sourceTree = "<group>"; };
+		8ED58363ECAB407AA82BB72E /* Tresor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tresor.swift; sourceTree = "<group>"; };
 		CE75F1D82C8B129A001AD0A3 /* Password Manager */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Password Manager"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F1DB2C8B129A001AD0A3 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -46,7 +46,7 @@
 		CE75F1CF2C8B129A001AD0A3 = {
 			isa = PBXGroup;
 			children = (
-				34C87A95190943D0990DD49F /* note.txt */,
+				34C87A95190943D0990DD49F /* Prject Progress Notes.txt */,
 				CE75F1DA2C8B129A001AD0A3 /* Password Manager */,
 				CE75F1D92C8B129A001AD0A3 /* Products */,
 			);

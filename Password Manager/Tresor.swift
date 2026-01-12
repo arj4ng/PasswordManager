@@ -23,66 +23,118 @@
 
 import Foundation
 
+/// Verwaltet eine Sammlung von Passwort-Einträgen und schützt sie mit einem Masterpasswort.
 class Tresor {
-    private var masterPw: String
-    private var itemCounter: Int = 1 // For automatic ID generation
-    var eintraege: [Eintrag] = []
+    private var masterPw: String            // Das Masterpasswort für den Tresor.
+    private var itemCounter: Int = 1        // Ein Zähler für die automatische Generierung von IDs.
+    var eintraege: [Eintrag] = []           // Ein Array zur Speicherung aller Passwort-Einträge.
 
+    /// Initialisiert einen neuen Tresor mit einem Masterpasswort.
     init(masterPw: String) {
         self.masterPw = masterPw
     }
 
+    /// Fügt einen oder mehrere neue Einträge zum Tresor hinzu.
     func addEintrag(_ neueEintraege: Eintrag...) {
         eintraege.append(contentsOf: neueEintraege)
     }
 
+    /// Fügt ein Array von neuen Einträgen zum Tresor hinzu.
     func addEintrag(neueEintraege: [Eintrag]) {
         eintraege.append(contentsOf: neueEintraege)
     }
 
-    // MARK: ╔══ [ TASK #200 – Methode, um neue Einträge zu erstellen ] ══════════╗
-    // MARK: ║ Interaktive Erstellung eines neuen Eintrags durch Benutzereingaben.║
-    // MARK: ╚════════════════════════════════════════════════════════════════════╝
-    
+    // MARK: ╔══ [ TASK #200 & #202 – Passwort doppelt eingeben ] ══════════════╗
+    // MARK: ║ Sicherstellen, dass der Benutzer das korrekte Passwort speichert.║
+    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+    /// Führt den Benutzer durch die Erstellung eines neuen Eintrags und gibt diesen zurück.
     func createNewEintrag() -> Eintrag {
         print("Neuen Eintrag erstellen:")
 
-        let id = itemCounter
-        itemCounter += 1
+        // Automatische ID-Vergabe:
+        let id = itemCounter        // Weise die aktuelle Zählernummer als ID zu.
+        itemCounter += 1            // Erhöhe den Zähler um 1 für den nächsten Eintrag.
 
         print("Webseite eingeben:")
-        let website = readLine()!
+        let website = readLine()!           // Lese die Benutzereingabe für die Webseite.
 
         print("Benutzername eingeben:")
-        let userName = readLine()!
+        let userName = readLine()!          // Lese die Benutzereingabe für den Benutzernamen.
 
-        print("Passwort eingeben:")
-        let pw = readLine()!
+        let pw: String
+        // Eine Schleife, die so lange läuft, bis die beiden Passworteingaben übereinstimmen.
+        while true {
+            print("Passwort eingeben:")
+            let pw1 = readLine()!           // Lese die erste Passworteingabe.
 
+            print("Passwort bestätigen:")
+            let pw2 = readLine()!           // Lese die zweite Passworteingabe zur Bestätigung.
+
+            // Überprüfe, ob die beiden Passwörter übereinstimmen.
+            if pw1 == pw2 {
+                pw = pw1 // Wenn sie übereinstimmen, speichere das Passwort und beende die Schleife.
+                break
+            } else {
+                // Wenn sie nicht übereinstimmen, gib eine Fehlermeldung aus und die Schleife beginnt von vorne.
+                print("Passwörter stimmen nicht überein. Bitte erneut versuchen.")
+            }
+        }
+
+        // Erstelle eine neue Instanz von Eintrag mit den gesammelten Daten.
         let neuerEintrag = Eintrag(id: id, website: website, userName: userName, pw: pw)
-        return neuerEintrag
+        return neuerEintrag // Gib den vollständig erstellten Eintrag zurück.
     }
 
+    /// Gibt alle Einträge im Tresor aus, wenn das korrekte Masterpasswort angegeben wird.
     func printAllEintraege(password pw: String) {
+        // Überprüfe, ob das eingegebene Passwort mit dem Masterpasswort des Tresors übereinstimmt.
         if pw == masterPw {
             print("Alle Einträge im Tresor:")
+            // Gehe jeden Eintrag im 'eintraege'-Array durch.
             for eintrag in eintraege {
+                // Drucke den Eintrag. Da 'Eintrag' CustomStringConvertible ist, wird die formatierte 'description' verwendet.
                 print(eintrag)
             }
         } else {
+            // Wenn das Passwort falsch ist, gib eine Warnung aus.
             print("Warnung: Falsches Masterpasswort!")
+        }
+    }
+
+    // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗
+    // MARK: ║ Implementierung einer rekursiven Suche nach Webseite.          ║
+    // MARK: ╚════════════════════════════════════════════════════════════════╝
+    /// Startet die Suche nach einem Eintrag anhand des Webseitennamens.
+    func suche(nachWebsite website: String) {
+        let ergebnis = sucheEintrag(index: 0, website: website)
+        print(ergebnis ?? "Eintrag für die Webseite '\(website)' nicht gefunden.")
+    }
+
+    /// Private, rekursive Hilfsmethode zur Suche eines Eintrags.
+    private func sucheEintrag(index: Int, website: String) -> Eintrag? {
+        // Basisfall: Wenn der Index außerhalb der Array-Grenzen liegt, wurde nichts gefunden.
+        if index >= eintraege.count {
+            return nil
+        }
+        // Wenn der Eintrag an der aktuellen Position der gesuchten Webseite entspricht, gib ihn zurück.
+        if eintraege[index].website == website {
+            return eintraege[index]
+        } else {
+            // Rekursiver Aufruf: Suche im Rest des Arrays weiter.
+            return sucheEintrag(index: index + 1, website: website)
         }
     }
 
     // MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ══════════════╗
     // MARK: ║ Ein interaktives Menü zur Steuerung des Passwort-Tresors.║
     // MARK: ╚══════════════════════════════════════════════════════════╝
-    
+    /// Zeigt ein interaktives Menü an und verarbeitet die Benutzereingaben.
     func menu() {
         print("\n--- Menü ---")
         print("1. Neuen Eintrag erstellen")
         print("2. Alle Einträge ausgeben")
-        print("3. Programm beenden")
+        print("3. Eintrag nach Webseite suchen")
+        print("4. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -103,22 +155,28 @@ class Tresor {
                     addEintrag(neuerEintrag)
                     print("Eintrag erfolgreich hinzugefügt.")
                 }
-                menu() // Rekursiver Aufruf, um zum Menü zurückzukehren
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "2":
                 print("Bitte Masterpasswort eingeben:")
                 let pw = readLine()!
                 printAllEintraege(password: pw)
-                menu() // Rekursiver Aufruf, um zum Menü zurückzukehren
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "3":
+                print("Webseite zum Suchen eingeben:")
+                if let website = readLine() {
+                    suche(nachWebsite: website)
+                }
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "4":
                 print("Programm wird beendet.")
                 exit(0)
             default:
                 print("Ungültige Eingabe, bitte versuche es erneut.")
-                menu() // Rekursiver Aufruf bei ungültiger Eingabe
+                menu()      // Rekursiver Aufruf bei ungültiger Eingabe
             }
         } else {
             print("Fehler beim Lesen der Eingabe.")
-            menu() // Rekursiver Aufruf bei Lesefehler
+            menu()          // Rekursiver Aufruf bei Lesefehler
         }
     }
 }

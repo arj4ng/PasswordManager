@@ -25,6 +25,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		34C87A95190943D0990DD49F /* note.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = note.txt; sourceTree = "<group>"; };
 		8ED58363ECAB407AA82BB72E /* Tresor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tresor.swift; sourceTree = "<group>"; };
 		2AD2E108FD38490196B556A0 /* Eintrag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Eintrag.swift; sourceTree = "<group>"; };
 		CE75F1D82C8B129A001AD0A3 /* Password Manager */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Password Manager"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -45,6 +46,7 @@
 		CE75F1CF2C8B129A001AD0A3 = {
 			isa = PBXGroup;
 			children = (
+				34C87A95190943D0990DD49F /* note.txt */,
 				CE75F1DA2C8B129A001AD0A3 /* Password Manager */,
 				CE75F1D92C8B129A001AD0A3 /* Products */,
 			);

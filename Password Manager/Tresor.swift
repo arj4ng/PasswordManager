@@ -47,6 +47,7 @@ class Tresor {
     // MARK: ╔══ [ TASK #200 & #202 – Passwort doppelt eingeben ] ══════════════╗
     // MARK: ║ Sicherstellen, dass der Benutzer das korrekte Passwort speichert.║
     // MARK: ╚══════════════════════════════════════════════════════════════════╝
+    
     /// Führt den Benutzer durch die Erstellung eines neuen Eintrags und gibt diesen zurück.
     func createNewEintrag() -> Eintrag {
         print("Neuen Eintrag erstellen:")
@@ -104,6 +105,7 @@ class Tresor {
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite.          ║
     // MARK: ╚════════════════════════════════════════════════════════════════╝
+    
     /// Startet die Suche nach einem Eintrag anhand des Webseitennamens.
     func suche(nachWebsite website: String) {
         let ergebnis = sucheEintrag(index: 0, website: website)
@@ -128,6 +130,7 @@ class Tresor {
     // MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ══════════════╗
     // MARK: ║ Ein interaktives Menü zur Steuerung des Passwort-Tresors.║
     // MARK: ╚══════════════════════════════════════════════════════════╝
+    
     /// Zeigt ein interaktives Menü an und verarbeitet die Benutzereingaben.
     func menu() {
         print("\n--- Menü ---")

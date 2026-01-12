@@ -14,7 +14,7 @@
 */
 
 // MARK: ╔══ [ Password Manager ] ═══╗
-// MARK: ║         Tresor.swift      ║
+// MARK: ║        Tresor.swift       ║
 // MARK: ╚═══════════════════════════╝
 
 // MARK: ╔══ [ TASK #199 – Klasse Tresor anlegen ] ═══════════════════════╗
@@ -43,6 +43,7 @@ class Tresor {
     // MARK: ╔══ [ TASK #200 – Methode, um neue Einträge zu erstellen ] ══════════╗
     // MARK: ║ Interaktive Erstellung eines neuen Eintrags durch Benutzereingaben.║
     // MARK: ╚════════════════════════════════════════════════════════════════════╝
+    
     func createNewEintrag() -> Eintrag {
         print("Neuen Eintrag erstellen:")
 
@@ -76,6 +77,7 @@ class Tresor {
     // MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ══════════════╗
     // MARK: ║ Ein interaktives Menü zur Steuerung des Passwort-Tresors.║
     // MARK: ╚══════════════════════════════════════════════════════════╝
+    
     func menu() {
         print("\n--- Menü ---")
         print("1. Neuen Eintrag erstellen")

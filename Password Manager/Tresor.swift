@@ -6,9 +6,9 @@
   ╔════════════════════════════════════════════════════════╗
   ║  █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗  ║
   ║ ██╔══██╗██╔══██╗     ██║ ██║  ██║ ████╗  ██║ ██╔════╝  ║
-  ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ ║
-  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ ║
-  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ ║
+  ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ 
+  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ 
+  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ 
   ║ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚════╝       ╚═╝ ╚═╝  ╚═══╝  ╚═════╝  ║
   ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
 */
@@ -142,18 +142,41 @@ class Tresor {
         print("Einträge wurden alphabetisch nach Website sortiert.")
     }
 
-    // MARK: ╔══ [ TASK #208 – Alte Einträge löschen ] ══════════════════╗
-    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen.║
-    // MARK: ╚══════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #208 & #209 – Alte Einträge löschen ] ══════════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen.     ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════╝
 
-    /// Löscht alle Einträge im Tresor, deren ID kleiner als 100 ist.
+    /// Zeigt Einträge mit einer ID unter 100 an, bittet um Bestätigung und löscht sie dann.
     func loescheAlteEintraege() {
-        print("Alte Anzahl der Einträge vor dem Löschen: \(eintraege.count)")
-        print("Alte Einträge werden gelöscht...")
+        // Filtere die Einträge, die gelöscht werden sollen (id < 100).
+        let zuLoeschendeEintraege = eintraege.filter { $0.id < 100 }
 
-        eintraege.removeAll { $0.id < 100 }
+        // Überprüfen, ob überhaupt Einträge zum Löschen vorhanden sind.
+        guard !zuLoeschendeEintraege.isEmpty else {
+            print("Keine alten Einträge (ID < 100) zum Löschen gefunden.")
+            return
+        }
 
-        print("Neue Anzahl der Einträge: \(eintraege.count)")
+        // Zeige die zu löschenden Einträge an.
+        print("Zu löschende Einträge:")
+        zuLoeschendeEintraege.forEach { eintrag in
+            print("\(eintrag.id) - \(eintrag.userName), \(eintrag.website)")
+        }
+        
+        // Bestätigung vom Benutzer einholen.
+        print("\nDiese \(zuLoeschendeEintraege.count) Einträge wirklich unwiderrufbar löschen? (ja/nein)")
+        
+        if let bestaetigung = readLine()?.lowercased(), bestaetigung == "ja" {
+            print("\nAlte Anzahl der Einträge vor dem Löschen: \(eintraege.count)")
+            print("Alte Einträge werden gelöscht...")
+
+            // Führe die Löschoperation durch.
+            eintraege.removeAll { $0.id < 100 }
+
+            print("Neue Anzahl der Einträge: \(eintraege.count)")
+        } else {
+            print("Vorgang abgebrochen.")
+        }
     }
 
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗

@@ -102,6 +102,36 @@ class Tresor {
         }
     }
 
+    // MARK: ╔══ [ TASK #206 – Einträge nach Username filtern ] ════════════════════════╗
+    // MARK: ║ Eine Methode, um Einträge nach einem bestimmten Benutzernamen zu filtern.║
+    // MARK: ╚══════════════════════════════════════════════════════════════════════════╝
+    
+    /// Filtert und druckt alle Einträge, die den angegebenen Benutzernamen enthalten.
+    /// - Parameter userName: Der Benutzername, nach dem gefiltert werden soll.
+    func filterEintraegeNachUser(userName: String) {
+        // Filtere alle Einträge, bei denen der userName die übergebene Zeichenfolge enthält.
+        let gefilterteEintraege = eintraege.filter { $0.userName.contains(userName) }
+
+        if gefilterteEintraege.isEmpty {
+            print("Keine Einträge für den Benutzernamen '\(userName)' gefunden.")
+            return
+        }
+
+        // Gruppiere die gefilterten Einträge nach Benutzernamen
+        let gruppierteEintraege = Dictionary(grouping: gefilterteEintraege) { $0.userName }
+        
+        // Gehe durch jede Gruppe (Benutzername und zugehörige Einträge)
+        for (user, entries) in gruppierteEintraege {
+            print("Username: \(user)")
+            print("Genutzt auf den folgenden Websites:")
+            // Gehe durch jeden Eintrag in der aktuellen Benutzergruppe und drucke die Webseite
+            for entry in entries {
+                print(entry.website)
+            }
+            print() // Leere Zeile für bessere Lesbarkeit zwischen den Benutzernamen
+        }
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite.          ║
     // MARK: ╚════════════════════════════════════════════════════════════════╝
@@ -137,7 +167,8 @@ class Tresor {
         print("1. Neuen Eintrag erstellen")
         print("2. Alle Einträge ausgeben")
         print("3. Eintrag nach Webseite suchen")
-        print("4. Programm beenden")
+        print("4. Einträge nach Username filtern")
+        print("5. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -171,11 +202,17 @@ class Tresor {
                 }
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "4":
+                print("Benutzername zum Filtern eingeben:")
+                if let userName = readLine() {
+                    filterEintraegeNachUser(userName: userName)
+                }
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "5":
                 print("Programm wird beendet.")
                 exit(0)
             default:
                 print("Ungültige Eingabe, bitte versuche es erneut.")
-                menu()      // Rekursiver Aufruf bei ungültiger Eingabe
+                menu()          // Rekursiver Aufruf bei Lesefehler
             }
         } else {
             print("Fehler beim Lesen der Eingabe.")

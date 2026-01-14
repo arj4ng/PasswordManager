@@ -204,6 +204,24 @@ class Tresor {
         }
     }
 
+    // MARK: ╔══ [ TASK #218 – Nicht-.com-Websites entfernen ] ═════════════════╗
+    // MARK: ║ Eine Methode, um Einträge zu entfernen, deren Website nicht auf .com endet. ║
+    // MARK: ╚════════════════════════════════════════════════════════════════════════╝
+
+    /// Entfernt alle Einträge, deren Website nicht auf ".com" endet.
+    func removeNotCom() {
+        let anzahlVorher = eintraege.count
+        print("Anzahl der Einträge vor dem Entfernen: \(anzahlVorher)")
+        
+        eintraege.removeAll(where: istNichtComDomain)
+        
+        let anzahlDanach = eintraege.count
+        let anzahlGeloescht = anzahlVorher - anzahlDanach
+        
+        print("\(anzahlGeloescht) Eintrag/Einträge, die nicht auf '.com' enden, wurden entfernt.")
+        print("Neue Anzahl der Einträge: \(anzahlDanach)")
+    }
+    
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ════════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite. ║
     // MARK: ╚═══════════════════════════════════════════════════════╝
@@ -243,7 +261,8 @@ class Tresor {
         print("5. Einträge nach Website sortieren")
         print("6. Alte Einträge löschen")
         print("7. Zensierte Einträge anzeigen")
-        print("8. Programm beenden")
+        print("8. Nicht-.com-Websites entfernen")
+        print("9. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -292,6 +311,9 @@ class Tresor {
                 sichereAnzeigeEintraege()
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "8":
+                removeNotCom()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "9":
                 print("Programm wird beendet.")
                 exit(0)
             default:

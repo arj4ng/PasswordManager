@@ -27,3 +27,12 @@ import Foundation
 let istEmail: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
     return eintrag.userName.contains("@")
 }
+
+// MARK: ╔══ [ TASK #218 – Websites, die nicht auf .com enden ] ═════════════╗
+// MARK: ║ Eine Closure, die prüft, ob eine Website nicht auf ".com" endet.  ║
+// MARK: ╚═══════════════════════════════════════════════════════════════════╝
+
+/// Eine Closure, die überprüft, ob die Website eines Eintrags nicht das Suffix ".com" hat.
+let istNichtComDomain: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
+    return !eintrag.website.hasSuffix(".com")
+}

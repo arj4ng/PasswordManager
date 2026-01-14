@@ -19,9 +19,9 @@
 
 import Foundation
 
-// MARK: ╔══ [ TASK #198 – Struct namens Eintrag modellieren ] ═════════╗
-// MARK: ║ Ein Datenmodell für gesicherte Einträge im Passwort-Manager  ║
-// MARK: ╚══════════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #198 – Struct namens Eintrag modellieren ] ════════╗
+// MARK: ║ Ein Datenmodell für gesicherte Einträge im Passwort-Manager ║
+// MARK: ╚═════════════════════════════════════════════════════════════╝
 
 /// Ein Datenmodell, das einen einzelnen Passwort-Eintrag repräsentiert.
 struct Eintrag: CustomStringConvertible {

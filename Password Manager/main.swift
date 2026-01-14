@@ -17,9 +17,9 @@
 // MARK: ║         main.swift        ║
 // MARK: ╚═══════════════════════════╝
 
-// MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ═══════════════╗
-// MARK: ║ Starten des interaktiven Menüs für den Passwort-Tresor.   ║
-// MARK: ╚═══════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ════════════╗
+// MARK: ║ Starten des interaktiven Menüs für den Passwort-Tresor ║
+// MARK: ╚════════════════════════════════════════════════════════╝
 
 import Foundation
 

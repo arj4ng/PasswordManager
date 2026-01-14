@@ -14,7 +14,7 @@
 */
 
 // MARK: ╔══ [ Password Manager ] ═══╗
-// MARK: ║        Tresor.swift       ║
+// MARK: ║       Tresor.swift        ║
 // MARK: ╚═══════════════════════════╝
 
 // MARK: ╔══ [ TASK #199 – Klasse Tresor anlegen ] ═══════════════════════╗
@@ -142,9 +142,9 @@ class Tresor {
         print("Einträge wurden alphabetisch nach Website sortiert.")
     }
 
-    // MARK: ╔══ [ TASK #208 & #209 – Alte Einträge löschen ] ══════════════════╗
-    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen.     ║
-    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #208 & #209 – Alte Einträge löschen ] ══════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen. ║
+    // MARK: ╚══════════════════════════════════════════════════════════════╝
 
     /// Zeigt Einträge mit einer ID unter 100 an, bittet um Bestätigung und löscht sie dann.
     func loescheAlteEintraege() {
@@ -179,9 +179,34 @@ class Tresor {
         }
     }
 
-    // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗
-    // MARK: ║ Implementierung einer rekursiven Suche nach Webseite.          ║
-    // MARK: ╚════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #211 – Zensierte Einträge drucken ] ════════════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit zensierten Passwörtern anzuzeigen. ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+
+    /// Druckt alle Einträge alphabetisch nach Website sortiert mit zensierten Passwörtern.
+    func sichereAnzeigeEintraege() {
+        // Sortiere die Einträge zuerst nach Website.
+        sortiereEintraegeNachWebsite()
+        
+        print("\n-- Nach Website alphabetisch sortierte, zensierte Einträge --\n")
+        
+        // Erstelle eine neue Liste von Einträgen, bei denen das Passwort zensiert ist.
+        let zensierteEintraege = eintraege.map { eintrag -> Eintrag in
+            // Erstelle eine Kopie des Eintrags mit einem zensierten Passwort.
+            return Eintrag(id: eintrag.id, website: eintrag.website, userName: eintrag.userName, pw: "****")
+        }
+
+        // Drucke die zensierten Einträge.
+        zensierteEintraege.forEach { eintrag in
+            print("Username: \(eintrag.userName)")
+            print("Website: \(eintrag.website)")
+            print("Passwort: \(eintrag.pw)\n")
+        }
+    }
+
+    // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ════════╗
+    // MARK: ║ Implementierung einer rekursiven Suche nach Webseite. ║
+    // MARK: ╚═══════════════════════════════════════════════════════╝
     
     /// Startet die Suche nach einem Eintrag anhand des Webseitennamens.
     func suche(nachWebsite website: String) {
@@ -217,7 +242,8 @@ class Tresor {
         print("4. Einträge nach Username filtern")
         print("5. Einträge nach Website sortieren")
         print("6. Alte Einträge löschen")
-        print("7. Programm beenden")
+        print("7. Zensierte Einträge anzeigen")
+        print("8. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -263,6 +289,9 @@ class Tresor {
                 loescheAlteEintraege()
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "7":
+                sichereAnzeigeEintraege()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "8":
                 print("Programm wird beendet.")
                 exit(0)
             default:

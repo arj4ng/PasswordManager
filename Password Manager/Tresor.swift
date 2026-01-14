@@ -204,9 +204,9 @@ class Tresor {
         }
     }
 
-    // MARK: ╔══ [ TASK #218 – Nicht-.com-Websites entfernen ] ═════════════════╗
+    // MARK: ╔══ [ TASK #218 – Nicht-.com-Websites entfernen ] ════════════════════════════╗
     // MARK: ║ Eine Methode, um Einträge zu entfernen, deren Website nicht auf .com endet. ║
-    // MARK: ╚════════════════════════════════════════════════════════════════════════╝
+    // MARK: ╚═════════════════════════════════════════════════════════════════════════════╝
 
     /// Entfernt alle Einträge, deren Website nicht auf ".com" endet.
     func removeNotCom() {
@@ -222,6 +222,27 @@ class Tresor {
         print("Neue Anzahl der Einträge: \(anzahlDanach)")
     }
     
+    // MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ═════════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit E-Mail-Benutzernamen zu drucken.       ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════════╝
+
+    /// Druckt alle Einträge, deren Benutzername eine E-Mail-Adresse ist.
+    func printEmailUsernames() {
+        print("Einträge mit E-Mail-Benutzernamen:")
+        let emailUsernames = eintraege.filter(istEmail)
+        emailUsernames.forEach { print($0) }
+    }
+
+    // MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═════════════════╗
+    // MARK: ║ Eine Methode zum Sortieren, Filtern und Drucken von Einträgen.       ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════════╝
+    
+    /// Sortiert Einträge nach Benutzername absteigend, filtert nach ungeraden IDs und druckt das Ergebnis.
+    func sortFilterPrint() {
+        print("Einträge nach Benutzername absteigend sortiert, mit ungerader ID:")
+        eintraege.sorted(by: userNameAbsteigend).filter(ungeradeIds).forEach { print($0) }
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ════════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite. ║
     // MARK: ╚═══════════════════════════════════════════════════════╝
@@ -262,7 +283,9 @@ class Tresor {
         print("6. Alte Einträge löschen")
         print("7. Zensierte Einträge anzeigen")
         print("8. Nicht-.com-Websites entfernen")
-        print("9. Programm beenden")
+        print("9. Einträge mit E-Mail-Usernamen drucken")
+        print("10. Sortieren, filtern und drucken")
+        print("11. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -314,6 +337,12 @@ class Tresor {
                 removeNotCom()
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "9":
+                printEmailUsernames()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "10":
+                sortFilterPrint()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "11":
                 print("Programm wird beendet.")
                 exit(0)
             default:

@@ -36,3 +36,17 @@ let istEmail: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
 let istNichtComDomain: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
     return !eintrag.website.hasSuffix(".com")
 }
+
+// MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═════════════════╗
+// MARK: ║ Closures für das Sortieren, Filtern und Drucken von Einträgen.       ║
+// MARK: ╚══════════════════════════════════════════════════════════════════════╝
+
+/// Eine Closure, die zwei Einträge nach ihrem Benutzernamen absteigend sortiert.
+let userNameAbsteigend: (Eintrag, Eintrag) -> Bool = { (eintrag1, eintrag2) in
+    return eintrag1.userName > eintrag2.userName
+}
+
+/// Eine Closure, die überprüft, ob die ID eines Eintrags ungerade ist.
+let ungeradeIds: (Eintrag) -> Bool = { (eintrag) in
+    return eintrag.id % 2 != 0
+}

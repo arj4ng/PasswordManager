@@ -17,10 +17,6 @@
 // MARK: ║       Closures.swift      ║
 // MARK: ╚═══════════════════════════╝
 
-// MARK: ╔══ [ TASK #215 – Closures anlegen ] ══════════════╗
-// MARK: ║ Datei zur Speicherung aller Closures im Projekt. ║
-// MARK: ╚══════════════════════════════════════════════════╝
-
 import Foundation
 
 // MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ══════════════╗

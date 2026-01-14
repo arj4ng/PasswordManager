@@ -142,9 +142,9 @@ class Tresor {
         print("Einträge wurden alphabetisch nach Website sortiert.")
     }
 
-    // MARK: ╔══ [ TASK #208 – Alte Einträge löschen ] ════════════════════╗
+    // MARK: ╔══ [ TASK #208 – Alte Einträge löschen ] ══════════════════╗
     // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen.║
-    // MARK: ╚═════════════════════════════════════════════════════════════╝
+    // MARK: ╚══════════════════════════════════════════════════════════════╝
 
     /// Löscht alle Einträge im Tresor, deren ID kleiner als 100 ist.
     func loescheAlteEintraege() {
@@ -193,7 +193,8 @@ class Tresor {
         print("3. Eintrag nach Webseite suchen")
         print("4. Einträge nach Username filtern")
         print("5. Einträge nach Website sortieren")
-        print("6. Programm beenden")
+        print("6. Alte Einträge löschen")
+        print("7. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -236,6 +237,9 @@ class Tresor {
                 sortiereEintraegeNachWebsite()
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "6":
+                loescheAlteEintraege()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "7":
                 print("Programm wird beendet.")
                 exit(0)
             default:

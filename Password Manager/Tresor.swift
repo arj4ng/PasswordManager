@@ -132,6 +132,30 @@ class Tresor {
         }
     }
 
+    // MARK: ╔══ [ TASK #207 – Einträge nach Website sortieren ] ════════════════════╗
+    // MARK: ║ Eine Methode, um die Einträge alphabetisch nach Website zu sortieren. ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════════════╝
+
+    /// Sortiert die Einträge im Tresor alphabetisch nach der Website.
+    func sortiereEintraegeNachWebsite() {
+        eintraege.sort { $0.website < $1.website }
+        print("Einträge wurden alphabetisch nach Website sortiert.")
+    }
+
+    // MARK: ╔══ [ TASK #208 – Alte Einträge löschen ] ════════════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen.║
+    // MARK: ╚═════════════════════════════════════════════════════════════╝
+
+    /// Löscht alle Einträge im Tresor, deren ID kleiner als 100 ist.
+    func loescheAlteEintraege() {
+        print("Alte Anzahl der Einträge vor dem Löschen: \(eintraege.count)")
+        print("Alte Einträge werden gelöscht...")
+
+        eintraege.removeAll { $0.id < 100 }
+
+        print("Neue Anzahl der Einträge: \(eintraege.count)")
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═════════════════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite.          ║
     // MARK: ╚════════════════════════════════════════════════════════════════╝
@@ -168,7 +192,8 @@ class Tresor {
         print("2. Alle Einträge ausgeben")
         print("3. Eintrag nach Webseite suchen")
         print("4. Einträge nach Username filtern")
-        print("5. Programm beenden")
+        print("5. Einträge nach Website sortieren")
+        print("6. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -208,6 +233,9 @@ class Tresor {
                 }
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "5":
+                sortiereEintraegeNachWebsite()
+                menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
+            case "6":
                 print("Programm wird beendet.")
                 exit(0)
             default:

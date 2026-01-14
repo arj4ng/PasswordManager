@@ -1,26 +1,16 @@
 Project Progress Notes
 
-So far, I've built the core foundation for the command-line password manager.
+Day 1:
+- Created the basic structure of the password manager.
+- Implemented the `Eintrag` and `Tresor` classes.
+- Added functionality to add and print entries.
+- Implemented a recursive search for websites.
+- Set up the main menu.
 
-Here's a breakdown of what's done:
-
-1.  **Data Models:**
-    -   `Eintrag.swift`: I created the `Eintrag` struct, which is the blueprint for each password entry. It holds an `id`, `website`, `userName`, and `pw`, and has a custom `description` for clean printing to the console.
-
-2.  **The Vault (`Tresor` class):**
-    -   `Tresor.swift`: This is the main class that acts as the vault.
-    -   It holds an array of `Eintrag` objects and is protected by a master password.
-    -   It has methods to add new entries, either one by one or as a group.
-    -   It can print all entries, but only if the correct master password is provided.
-
-3.  **Interactive Features:**
-    -   **Entry Creation:** I implemented a `createNewEintrag` method that prompts for the website, username, and password. It automatically assigns a unique, incrementing ID and includes a password confirmation step to prevent typos.
-    -   **Recursive Search:** I added a `suche` method that uses recursion to find an entry by its website name.
-    -   **Main Menu:** I built an interactive menu that ties everything together. From the command line, I can now:
-        - Create one or more new entries.
-        - Print all saved entries (with password protection).
-        - Search for a specific entry by website.
-        - Exit the application.
-
-**Current Status:**
-The project is a functional command-line application that meets all the initial requirements. The `main.swift` file is set up to just initialize the `Tresor` and kick off the main menu loop.
+Day 2:
+- Task 2.1: Implemented `filterEintraegeNachUser` to filter entries by username and added a menu option.
+- Task 2.2: Implemented `sortiereEintraegeNachWebsite` to sort entries alphabetically by website and added a menu option.
+- Task 2.3 & 2.4: Implemented an enhanced `loescheAlteEintraege` method that shows entries to be deleted and asks for user confirmation, with a corresponding menu option.
+- Task 2.5: Verified that the menu is up-to-date with all new functionalities.
+- Task 2.6: Implemented `sichereAnzeigeEintraege` to print entries with censored passwords, sorted by website, and added a menu option.
+- Task 3.1: Created the `Closures.swift` file for storing closures.

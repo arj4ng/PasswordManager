@@ -34,6 +34,10 @@ class Tresor {
         self.masterPw = masterPw
         // Testeintrag für die Demonstration von `durchsucheNamen`
         addEintrag(Eintrag(id: 101, website: "music.com", userName: "musicLover2001", pw: "password123"))
+        // Testeintrag für die Demonstration von Passwortlänge
+        addEintrag(Eintrag(id: 102, website: "securebank.com", userName: "bankUser", pw: "verySecurePassword123"))
+        // Weiterer Testeintrag
+        addEintrag(Eintrag(id: 103, website: "social.com", userName: "socialButterfly", pw: "short"))
     }
 
     /// Fügt einen oder mehrere neue Einträge zum Tresor hinzu.
@@ -256,10 +260,9 @@ class Tresor {
         return eintraege.filter(bedingung)
     }
 
-    // MARK: ╔══ [ TASK #224 – Tresor durchsuchen ] ══════════════════════════════╗
-    // MARK: ║ Eine Methode, um das Tresor-Array nach einem bestimmten Namen    ║
-    // MARK: ║ zu durchsuchen.                                                  ║
-    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #224 – Tresor durchsuchen ] ════════════════════════════════════════╗
+    // MARK: ║ Eine Methode, um das Tresor-Array nach einem bestimmten Namen zu durchsuchen ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════════════════╝
 
     /// Durchsucht alle Einträge und prüft, ob der `userName` mit dem übergebenen Namen übereinstimmt.
     /// - Parameter name: Der Name, nach dem gesucht werden soll.
@@ -318,7 +321,9 @@ class Tresor {
         print("11. Test: Filtere Einträge, bei denen der Username mit 'A' beginnt")
         print("12. Test: `fuehreAus` demonstrieren")
         print("13. Test: `durchsucheNamen` demonstrieren")
-        print("14. Programm beenden")
+        print("14. Test: Filtere Einträge, bei denen das Passwort länger als 5 Zeichen ist")
+        print("15. Test: Filtere Einträge, bei denen der Username 'musicLover2001' ist")
+        print("16. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -390,6 +395,16 @@ class Tresor {
                 durchsucheNamen(name: "musicLover2001")
                 menu()
             case "14":
+                let gefilterte = filterEintraege(bedingung: { $0.pw.count > 5 })
+                print("Einträge, bei denen das Passwort länger als 5 Zeichen ist:")
+                gefilterte.forEach { print($0) }
+                menu()
+            case "15":
+                let gefilterte = filterEintraege(bedingung: { $0.userName == "musicLover2001" })
+                print("Einträge, bei denen der Username 'musicLover2001' ist:")
+                gefilterte.forEach { print($0) }
+                menu()
+            case "16":
                 print("Programm wird beendet.")
                 exit(0)
             default:

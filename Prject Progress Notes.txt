@@ -30,3 +30,7 @@ Day 4 (cont.):
 - Task 4.1 (Task #223): Extended the `Eintrag` struct with the `fuehreAus` function to execute a passed-in closure. Created `druckeBeschreibung` and `druckeSpeicherInfo` closures in `Closures.swift`. Added a new menu option to `Tresor.swift` to demonstrate their usage.
 
 - Task 4.2 (Task #224): Created the `nameGleich` closure to compare an entry's username with a string. Implemented the `durchsucheNamen(name:)` method in `Tresor.swift` to iterate through entries and use the new closure. Added a menu option to test the search functionality.
+
+Day 4 (cont.):
+- Task 4.3 (Task #225): The flexible `filterEintraege(bedingung:)` higher-order function, initially implemented in Task #221, was further demonstrated by adding new menu options in `Tresor.swift`. These options showcase its powerful filtering capabilities with diverse conditions, including filtering by password length and exact username.
+

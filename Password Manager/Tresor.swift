@@ -6,9 +6,9 @@
   ╔════════════════════════════════════════════════════════╗
   ║  █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗  ║
   ║ ██╔══██╗██╔══██╗     ██║ ██║  ██║ ████╗  ██║ ██╔════╝  ║
-  ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ 
-  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ 
-  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ 
+  ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ ║
+  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ ║
+  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ ║
   ║ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚════╝       ╚═╝ ╚═╝  ╚═══╝  ╚═════╝  ║
   ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
 */
@@ -17,9 +17,9 @@
 // MARK: ║       Tresor.swift        ║
 // MARK: ╚═══════════════════════════╝
 
-// MARK: ╔══ [ TASK #199 – Klasse Tresor anlegen ] ═══════════════════════╗
-// MARK: ║ Eine Klasse, um Einträge sicher zu speichern und zu verwalten. ║
-// MARK: ╚════════════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #199 – Klasse Tresor anlegen ] ══════════════════════╗
+// MARK: ║ Eine Klasse, um Einträge sicher zu speichern und zu verwalten ║
+// MARK: ╚═══════════════════════════════════════════════════════════════╝
 
 import Foundation
 
@@ -45,7 +45,7 @@ class Tresor {
     }
 
     // MARK: ╔══ [ TASK #200 & #202 – Passwort doppelt eingeben ] ══════════════╗
-    // MARK: ║ Sicherstellen, dass der Benutzer das korrekte Passwort speichert.║
+    // MARK: ║ Sicherstellen, dass der Benutzer das korrekte Passwort speichert ║
     // MARK: ╚══════════════════════════════════════════════════════════════════╝
     
     /// Führt den Benutzer durch die Erstellung eines neuen Eintrags und gibt diesen zurück.
@@ -103,7 +103,7 @@ class Tresor {
     }
 
     // MARK: ╔══ [ TASK #206 – Einträge nach Username filtern ] ════════════════════════╗
-    // MARK: ║ Eine Methode, um Einträge nach einem bestimmten Benutzernamen zu filtern.║
+    // MARK: ║ Eine Methode, um Einträge nach einem bestimmten Benutzernamen zu filtern ║
     // MARK: ╚══════════════════════════════════════════════════════════════════════════╝
     
     /// Filtert und druckt alle Einträge, die den angegebenen Benutzernamen enthalten.
@@ -132,9 +132,9 @@ class Tresor {
         }
     }
 
-    // MARK: ╔══ [ TASK #207 – Einträge nach Website sortieren ] ════════════════════╗
-    // MARK: ║ Eine Methode, um die Einträge alphabetisch nach Website zu sortieren. ║
-    // MARK: ╚═══════════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #207 – Einträge nach Website sortieren ] ═══════════════════╗
+    // MARK: ║ Eine Methode, um die Einträge alphabetisch nach Website zu sortieren ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════════╝
 
     /// Sortiert die Einträge im Tresor alphabetisch nach der Website.
     func sortiereEintraegeNachWebsite() {
@@ -142,9 +142,9 @@ class Tresor {
         print("Einträge wurden alphabetisch nach Website sortiert.")
     }
 
-    // MARK: ╔══ [ TASK #208 & #209 – Alte Einträge löschen ] ══════════════╗
-    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen. ║
-    // MARK: ╚══════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #208 & #209 – Alte Einträge löschen ] ═════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit einer ID unter 100 zu löschen ║
+    // MARK: ╚═════════════════════════════════════════════════════════════╝
 
     /// Zeigt Einträge mit einer ID unter 100 an, bittet um Bestätigung und löscht sie dann.
     func loescheAlteEintraege() {
@@ -179,9 +179,9 @@ class Tresor {
         }
     }
 
-    // MARK: ╔══ [ TASK #211 – Zensierte Einträge drucken ] ════════════════════╗
-    // MARK: ║ Eine Methode, um Einträge mit zensierten Passwörtern anzuzeigen. ║
-    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #211 – Zensierte Einträge drucken ] ═══════════════════╗
+    // MARK: ║ Eine Methode, um Einträge mit zensierten Passwörtern anzuzeigen ║
+    // MARK: ╚═════════════════════════════════════════════════════════════════╝
 
     /// Druckt alle Einträge alphabetisch nach Website sortiert mit zensierten Passwörtern.
     func sichereAnzeigeEintraege() {
@@ -204,9 +204,9 @@ class Tresor {
         }
     }
 
-    // MARK: ╔══ [ TASK #218 – Nicht-.com-Websites entfernen ] ════════════════════════════╗
-    // MARK: ║ Eine Methode, um Einträge zu entfernen, deren Website nicht auf .com endet. ║
-    // MARK: ╚═════════════════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #218 – Nicht-.com-Websites entfernen ] ═══════════════════════════╗
+    // MARK: ║ Eine Methode, um Einträge zu entfernen, deren Website nicht auf .com endet ║
+    // MARK: ╚════════════════════════════════════════════════════════════════════════════╝
 
     /// Entfernt alle Einträge, deren Website nicht auf ".com" endet.
     func removeNotCom() {
@@ -222,9 +222,9 @@ class Tresor {
         print("Neue Anzahl der Einträge: \(anzahlDanach)")
     }
     
-    // MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ═════════════════╗
-    // MARK: ║ Eine Methode, um Einträge mit E-Mail-Benutzernamen zu drucken.       ║
-    // MARK: ╚══════════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ══════════╗
+    // MARK: ║ Eine Methode, um Einträge mit E-Mail-Benutzernamen zu drucken ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════╝
 
     /// Druckt alle Einträge, deren Benutzername eine E-Mail-Adresse ist.
     func printEmailUsernames() {
@@ -233,9 +233,9 @@ class Tresor {
         emailUsernames.forEach { print($0) }
     }
 
-    // MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═════════════════╗
-    // MARK: ║ Eine Methode zum Sortieren, Filtern und Drucken von Einträgen.       ║
-    // MARK: ╚══════════════════════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═══════════╗
+    // MARK: ║ Eine Methode zum Sortieren, Filtern und Drucken von Einträgen ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════╝
     
     /// Sortiert Einträge nach Benutzername absteigend, filtert nach ungeraden IDs und druckt das Ergebnis.
     func sortFilterPrint() {
@@ -243,9 +243,9 @@ class Tresor {
         eintraege.sorted(by: userNameAbsteigend).filter(ungeradeIds).forEach { print($0) }
     }
 
-    // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ════════╗
-    // MARK: ║ Implementierung einer rekursiven Suche nach Webseite. ║
-    // MARK: ╚═══════════════════════════════════════════════════════╝
+    // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═══════╗
+    // MARK: ║ Implementierung einer rekursiven Suche nach Webseite ║
+    // MARK: ╚══════════════════════════════════════════════════════╝
     
     /// Startet die Suche nach einem Eintrag anhand des Webseitennamens.
     func suche(nachWebsite website: String) {
@@ -269,7 +269,7 @@ class Tresor {
     }
 
     // MARK: ╔══ [ TASK #201 – Menü im Tresor aufsetzen ] ══════════════╗
-    // MARK: ║ Ein interaktives Menü zur Steuerung des Passwort-Tresors.║
+    // MARK: ║ Ein interaktives Menü zur Steuerung des Passwort-Tresors ║
     // MARK: ╚══════════════════════════════════════════════════════════╝
     
     /// Zeigt ein interaktives Menü an und verarbeitet die Benutzereingaben.

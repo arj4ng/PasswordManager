@@ -7,8 +7,8 @@
   ║  █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗  ║
   ║ ██╔══██╗██╔══██╗     ██║ ██║  ██║ ████╗  ██║ ██╔════╝  ║
   ║ ███████║██████╔╝     ██║ ███████║ ██╔██╗ ██║ ██║  ███╗ ║
-  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ 
-  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ 
+  ║ ██╔══██║██╔══██╗██   ██║ ╚════██║ ██║╚██╗██║ ██║   ██║ ║
+  ║ ██║  ██║██║  ██║╚█████╔╝      ██║ ██║ ╚████║ ╚██████╔╝ ║
   ║ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚════╝       ╚═╝ ╚═╝  ╚═══╝  ╚═════╝  ║
   ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
 */
@@ -19,27 +19,27 @@
 
 import Foundation
 
-// MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ══════════════╗
-// MARK: ║ Eine Closure, die prüft, ob ein Username eine E-Mail-Adresse ist. ║
-// MARK: ╚═══════════════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #217 – Usernamen, die Emailadressen sind ] ═════════════╗
+// MARK: ║ Eine Closure, die prüft, ob ein Username eine E-Mail-Adresse ist ║
+// MARK: ╚══════════════════════════════════════════════════════════════════╝
 
 /// Eine Closure, die überprüft, ob der Benutzername eines Eintrags ein "@"-Symbol enthält.
 let istEmail: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
     return eintrag.userName.contains("@")
 }
 
-// MARK: ╔══ [ TASK #218 – Websites, die nicht auf .com enden ] ═════════════╗
-// MARK: ║ Eine Closure, die prüft, ob eine Website nicht auf ".com" endet.  ║
-// MARK: ╚═══════════════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #218 – Websites, die nicht auf .com enden ] ═══════════╗
+// MARK: ║ Eine Closure, die prüft, ob eine Website nicht auf ".com" endet ║
+// MARK: ╚═════════════════════════════════════════════════════════════════╝
 
 /// Eine Closure, die überprüft, ob die Website eines Eintrags nicht das Suffix ".com" hat.
 let istNichtComDomain: (Eintrag) -> Bool = { (eintrag: Eintrag) -> Bool in
     return !eintrag.website.hasSuffix(".com")
 }
 
-// MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═════════════════╗
-// MARK: ║ Closures für das Sortieren, Filtern und Drucken von Einträgen.       ║
-// MARK: ╚══════════════════════════════════════════════════════════════════════╝
+// MARK: ╔══ [ TASK #219 – Higher Order Functions verketten ] ═══════════╗
+// MARK: ║ Closures für das Sortieren, Filtern und Drucken von Einträgen ║
+// MARK: ╚═══════════════════════════════════════════════════════════════╝
 
 /// Eine Closure, die zwei Einträge nach ihrem Benutzernamen absteigend sortiert.
 let userNameAbsteigend: (Eintrag, Eintrag) -> Bool = { (eintrag1, eintrag2) in

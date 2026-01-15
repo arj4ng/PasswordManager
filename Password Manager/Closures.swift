@@ -50,3 +50,31 @@ let userNameAbsteigend: (Eintrag, Eintrag) -> Bool = { (eintrag1, eintrag2) in
 let ungeradeIds: (Eintrag) -> Bool = { (eintrag) in
     return eintrag.id % 2 != 0
 }
+
+// MARK: ╔══ [ TASK #223 – Aktion definieren ] ══════════════════════╗
+// MARK: ║ Closures für die `fuehreAus`-Funktion im `Eintrag` Struct ║
+// MARK: ╚═══════════════════════════════════════════════════════════╝
+
+/// Eine Closure, die "Das hier ist ein Tresor Eintrag" auf der Konsole ausgibt.
+let druckeBeschreibung: () -> () = {
+    print("Das hier ist ein Tresor Eintrag")
+}
+
+/// Eine Closure, die "Änderungen gespeichert!" auf der Konsole ausgibt.
+let druckeSpeicherInfo: () -> () = {
+    print("Änderungen gespeichert!")
+}
+
+// MARK: ╔══ [ TASK #224 – Filter Closure ] ═════════════════════════════════════════╗
+// MARK: ║ Eine Closure, die prüft, ob ein Nutzername mit einem String übereinstimmt ║
+// MARK: ╚═══════════════════════════════════════════════════════════════════════════╝
+
+/// Überprüft, ob der `userName` eines Eintrags mit einem gegebenen String übereinstimmt.
+/// - Parameters:
+///   - eintrag: Der zu überprüfende `Eintrag`.
+///   - name: Der `String`, mit dem der `userName` verglichen werden soll.
+/// - Returns: `true`, wenn die Namen übereinstimmen, andernfalls `false`.
+let nameGleich: (Eintrag, String) -> Bool = { eintrag, name in
+    return eintrag.userName == name
+}
+

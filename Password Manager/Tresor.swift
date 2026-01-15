@@ -32,6 +32,8 @@ class Tresor {
     /// Initialisiert einen neuen Tresor mit einem Masterpasswort.
     init(masterPw: String) {
         self.masterPw = masterPw
+        // Testeintrag für die Demonstration von `durchsucheNamen`
+        addEintrag(Eintrag(id: 101, website: "music.com", userName: "musicLover2001", pw: "password123"))
     }
 
     /// Fügt einen oder mehrere neue Einträge zum Tresor hinzu.
@@ -254,6 +256,23 @@ class Tresor {
         return eintraege.filter(bedingung)
     }
 
+    // MARK: ╔══ [ TASK #224 – Tresor durchsuchen ] ══════════════════════════════╗
+    // MARK: ║ Eine Methode, um das Tresor-Array nach einem bestimmten Namen    ║
+    // MARK: ║ zu durchsuchen.                                                  ║
+    // MARK: ╚══════════════════════════════════════════════════════════════════╝
+
+    /// Durchsucht alle Einträge und prüft, ob der `userName` mit dem übergebenen Namen übereinstimmt.
+    /// - Parameter name: Der Name, nach dem gesucht werden soll.
+    func durchsucheNamen(name: String) {
+        for item in eintraege {
+            if nameGleich(item, name) {
+                print("Nutzername \(name) in Item Nr \(item.id) gefunden!")
+            } else {
+                print("Nicht \(name), sondern \(item.userName) gefunden.")
+            }
+        }
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═══════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite ║
     // MARK: ╚══════════════════════════════════════════════════════╝
@@ -297,7 +316,9 @@ class Tresor {
         print("9. Einträge mit E-Mail-Usernamen drucken")
         print("10. Sortieren, filtern und drucken")
         print("11. Test: Filtere Einträge, bei denen der Username mit 'A' beginnt")
-        print("12. Programm beenden")
+        print("12. Test: `fuehreAus` demonstrieren")
+        print("13. Test: `durchsucheNamen` demonstrieren")
+        print("14. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -360,6 +381,15 @@ class Tresor {
                 gefilterte.forEach { print($0) }
                 menu()
             case "12":
+                let beispielEintrag = Eintrag(id: 999, website: "beispiel.com", userName: "demoUser", pw: "demoPassword")
+                beispielEintrag.fuehreAus(aktion: druckeBeschreibung)
+                beispielEintrag.fuehreAus(aktion: druckeSpeicherInfo)
+                menu()
+            case "13":
+                print("Suche nach 'musicLover2001':")
+                durchsucheNamen(name: "musicLover2001")
+                menu()
+            case "14":
                 print("Programm wird beendet.")
                 exit(0)
             default:

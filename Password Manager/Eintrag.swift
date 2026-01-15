@@ -34,4 +34,14 @@ struct Eintrag: CustomStringConvertible {
     var description: String {
         return "\(id). Website: \(website) - Username: \(userName) - Passwort: \(pw)"
     }
+
+    // MARK: ╔══ [ TASK #223 – Ausführ-Funktion in Eintrag ] ═════════════════════════╗
+    // MARK: ║ Erweitert das Eintrag Struct um eine Funktion namens fuehreAus        ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════════════╝
+
+    /// Führt eine übergebene Aktion aus.
+    /// - Parameter aktion: Die Closure, die ausgeführt werden soll.
+    func fuehreAus(aktion: () -> ()) {
+        aktion()
+    }
 }

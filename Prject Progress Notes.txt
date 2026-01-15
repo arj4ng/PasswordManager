@@ -14,3 +14,14 @@ Day 2:
 - Task 2.5: Verified that the menu is up-to-date with all new functionalities.
 - Task 2.6: Implemented `sichereAnzeigeEintraege` to print entries with censored passwords, sorted by website, and added a menu option.
 - Task 3.1: Created the `Closures.swift` file for storing closures.
+
+Day 3:
+- Task 3.2 (Task #217): Implemented `printEmailUsernames()` using the `istEmail` closure; added menu option 9.
+- Task 3.3 (Task #218): Implemented `removeNotCom()` using the `istNichtComDomain` closure; added menu option 8.
+- Task 3.4 (Task #219): Implemented `sortFilterPrint()` that chains higher-order functions using `userNameAbsteigend` and `ungeradeIds`; added menu option 10.
+- Task 3.5 (Tasks #200 & #202): Added password confirmation (double entry) in `createNewEintrag()`.
+- Task 3.6: Added the ability to create multiple entries in one go via menu option 1.
+- Verified the menu includes new options (8, 9, 10) and flows back after each action.
+
+Day 4:
+- Task 3.7 (Task #221): Implemented a flexible higher-order function `filterEintraege(bedingung:)` in `Tresor.swift` that accepts a closure to allow for dynamic filtering of entries. Added a new menu option to demonstrate its usage.

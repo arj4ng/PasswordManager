@@ -243,6 +243,17 @@ class Tresor {
         eintraege.sorted(by: userNameAbsteigend).filter(ungeradeIds).forEach { print($0) }
     }
 
+    // MARK: ╔══ [ TASK #221 – Eigene Higher Order Function ] ══════════════╗
+    // MARK: ║ Eine flexible Methode zum Filtern von Einträgen mit Closures ║
+    // MARK: ╚══════════════════════════════════════════════════════════════╝
+
+    /// Filtert die Einträge basierend auf einer übergebenen Bedingung (Closure).
+    /// - Parameter bedingung: Eine Closure, die einen Eintrag entgegennimmt und `true` zurückgibt, wenn er beibehalten werden soll.
+    /// - Returns: Ein Array von Einträgen, die die Bedingung erfüllen.
+    func filterEintraege(bedingung: (Eintrag) -> Bool) -> [Eintrag] {
+        return eintraege.filter(bedingung)
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═══════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite ║
     // MARK: ╚══════════════════════════════════════════════════════╝
@@ -285,7 +296,8 @@ class Tresor {
         print("8. Nicht-.com-Websites entfernen")
         print("9. Einträge mit E-Mail-Usernamen drucken")
         print("10. Sortieren, filtern und drucken")
-        print("11. Programm beenden")
+        print("11. Test: Filtere Einträge, bei denen der Username mit 'A' beginnt")
+        print("12. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -343,6 +355,11 @@ class Tresor {
                 sortFilterPrint()
                 menu()      // Rekursiver Aufruf, um zum Menü zurückzukehren
             case "11":
+                let gefilterte = filterEintraege(bedingung: { $0.userName.hasPrefix("A") })
+                print("Einträge, bei denen der Username mit 'A' beginnt:")
+                gefilterte.forEach { print($0) }
+                menu()
+            case "12":
                 print("Programm wird beendet.")
                 exit(0)
             default:

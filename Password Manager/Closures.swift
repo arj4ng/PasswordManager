@@ -1,7 +1,7 @@
 // Password Manager/Closures.swift
 // Closures
 //
-// Created by Arjang Khademi on 14.01.2026 (Current Date)
+// Created by Arjang Khademi on 14.01.2026
 /*
   ╔════════════════════════════════════════════════════════╗
   ║  █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗  ║

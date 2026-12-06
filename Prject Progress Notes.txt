@@ -34,3 +34,6 @@ Day 4 (cont.):
 Day 4 (cont.):
 - Task 4.3 (Task #225): The flexible `filterEintraege(bedingung:)` higher-order function, initially implemented in Task #221, was further demonstrated by adding new menu options in `Tresor.swift`. These options showcase its powerful filtering capabilities with diverse conditions, including filtering by password length and exact username.
 
+Day 4 (cont.):
+- Task 4.4 (Task #226): Implemented a flexible higher-order function `sortiereEintraege(sortierung:)` in `Tresor.swift` that accepts a closure to allow for dynamic sorting of entries. Added new menu options to demonstrate its versatile sorting capabilities, such as sorting by username and password length.
+

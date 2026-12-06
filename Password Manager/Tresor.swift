@@ -276,6 +276,19 @@ class Tresor {
         }
     }
 
+    // MARK: ╔══ [ TASK #226 – Mächtige Higher Order Function zum Sortieren ] ════════════╗
+    // MARK: ║ Eine flexible Methode zum Sortieren von Einträgen mit Closures          ║
+    // MARK: ╚═══════════════════════════════════════════════════════════════════════════╝
+
+    /// Sortiert die Einträge basierend auf einer übergebenen Bedingung (Closure) und druckt sie.
+    /// - Parameter sortierung: Eine Closure, die zwei Einträge entgegennimmt und `true` zurückgibt, wenn der erste Eintrag vor dem zweiten sortiert werden soll.
+    func sortiereEintraege(sortierung: (Eintrag, Eintrag) -> Bool) {
+        let sortierteEintraege = eintraege.sorted(by: sortierung)
+        print("\n--- Sortierte Einträge ---")
+        sortierteEintraege.forEach { print($0) }
+        print("--------------------------\n")
+    }
+
     // MARK: ╔══ [ TASK #203 – Website Suche mit Rekursion ] ═══════╗
     // MARK: ║ Implementierung einer rekursiven Suche nach Webseite ║
     // MARK: ╚══════════════════════════════════════════════════════╝
@@ -323,7 +336,9 @@ class Tresor {
         print("13. Test: `durchsucheNamen` demonstrieren")
         print("14. Test: Filtere Einträge, bei denen das Passwort länger als 5 Zeichen ist")
         print("15. Test: Filtere Einträge, bei denen der Username 'musicLover2001' ist")
-        print("16. Programm beenden")
+        print("16. Test: Sortiere Einträge nach Username (aufsteigend)")
+        print("17. Test: Sortiere Einträge nach Passwortlänge (aufsteigend)")
+        print("18. Programm beenden")
         print("Wähle eine Option:")
 
         if let choice = readLine() {
@@ -405,6 +420,12 @@ class Tresor {
                 gefilterte.forEach { print($0) }
                 menu()
             case "16":
+                sortiereEintraege(sortierung: { $0.userName < $1.userName })
+                menu()
+            case "17":
+                sortiereEintraege(sortierung: { $0.pw.count < $1.pw.count })
+                menu()
+            case "18":
                 print("Programm wird beendet.")
                 exit(0)
             default:
